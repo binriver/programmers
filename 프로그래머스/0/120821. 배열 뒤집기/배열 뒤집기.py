@@ -1,2 +1,2 @@
 def solution(num_list):
-    return [i for i in num_list[::-1]]
+    return num_list[::-1]
