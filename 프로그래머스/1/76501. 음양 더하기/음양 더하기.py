@@ -1,7 +1,7 @@
 def solution(absolutes, signs):
     answer = 0
     for num, sign in zip(absolutes, signs):
-        if sign == True:
+        if sign:
             answer += num
         else:
             answer -= num
