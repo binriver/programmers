@@ -1,5 +1,2 @@
 def solution(arr, divisor):
-    arr = sorted(arr)
-    answer = [i for i in arr if i % divisor == 0]
-    
-    return answer if answer else [-1]
+    return [i for i in sorted(arr) if not i % divisor] or [-1]
