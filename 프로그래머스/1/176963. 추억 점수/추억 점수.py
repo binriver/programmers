@@ -1,8 +1,9 @@
 def solution(name, yearning, photo):
     answer = []
-    for l in photo:
+    for p in photo:
         tmp = 0
         for n, y in zip(name, yearning):
-            tmp += l.count(n) * y
+            if n in p:
+                tmp += y
         answer.append(tmp)
     return answer
