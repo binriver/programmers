@@ -7,7 +7,7 @@ def solution(babbling):
             if j*2 in babbling[i]:
                 break
             babbling[i] = babbling[i].replace(j, " ")
-        if babbling[i].replace(" ", "") == "":
+        if len(babbling[i].strip()) == 0:
             answer += 1
         
     return answer
