@@ -1,31 +1,19 @@
 def solution(dartResult):
-    dart = {"S":1, "D":2, "T":3, "*":2, "#":-1}
+    dart = {"S":1, "D":2, "T":3}
     tmp = []
     t = ""
-    cnt = 0
     
-    for idx, i in enumerate(dartResult):
+    for i in dartResult:
         if i.isdecimal():
             t += i
         elif i in "SDT":
             tmp.append(int(t) ** dart[i])
             t = ""
-            cnt += 1
         else:
-            if cnt == 1:
-                tmp[0] *= dart[i]
-            elif cnt == 2:
-                if i == "*":
-                    tmp[0] *= dart[i]
-                    tmp[1] *= dart[i]
-                else:
-                    tmp[1] *= dart[i]
+            if i == "*":
+                tmp[-2:] = [x*2 for x in tmp[-2:]]
             else:
-                if i == "*":
-                    tmp[1] *= dart[i]
-                    tmp[2] *= dart[i]
-                else:
-                    tmp[2] *= dart[i]
+                tmp[-1] = tmp[-1]*(-1)
                     
     answer = sum(tmp)
     
