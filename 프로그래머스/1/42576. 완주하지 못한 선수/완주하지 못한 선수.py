@@ -1,7 +1,10 @@
-from collections import Counter
-
 def solution(participant, completion):
     
-    answer = list((Counter(participant) - Counter(completion)).elements())
+    participant.sort()
+    completion.sort()
     
-    return answer[0]
+    for i in range(len(completion)):
+        if participant[i] != completion[i]:
+            return participant[i]
+        
+    return participant[-1]
